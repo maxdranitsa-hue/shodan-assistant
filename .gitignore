@@ -1,0 +1,12 @@
+.env
+secrets/
+data/
+settings/*.json
+settings/*.md
+settings/*.png
+!settings/*.example.*
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log

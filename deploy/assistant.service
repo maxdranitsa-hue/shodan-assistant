@@ -1,0 +1,20 @@
+# systemd unit for a Linux server. Replace USER and /home/USER/shodan with yours, then:
+#   sudo cp deploy/assistant.service /etc/systemd/system/assistant.service
+#   sudo systemctl daemon-reload && sudo systemctl enable --now assistant
+#   journalctl -u assistant -f
+[Unit]
+Description=Telegram assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=USER
+WorkingDirectory=/home/USER/shodan
+ExecStart=/home/USER/shodan/.venv/bin/python bot.py
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

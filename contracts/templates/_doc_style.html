@@ -1,0 +1,40 @@
+@page { size: A4; margin: 16mm 16mm 16mm 20mm; }
+body { font-family: "PT Sans"; font-size: 9.5pt; line-height: 1.35; color: #16191c; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10pt; }
+.top .ex b { font-size: 11pt; }
+.top .ex { color: #3d4247; }
+.top .logo { height: 28pt; margin-bottom: 10pt; }
+.qr { display: flex; gap: 8pt; align-items: center; }
+.qr svg { width: 96pt; height: 96pt; }
+.qr .cap { width: 82pt; font-size: 7.5pt; color: #5c6268; line-height: 1.3; }
+table.bank { width: 100%; border-collapse: collapse; font-size: 9pt; }
+table.bank td { border: .7pt solid #16191c; padding: 2.5pt 5pt; vertical-align: top; }
+table.bank .lbl { font-size: 7.5pt; color: #5c6268; }
+table.bank .k { width: 34pt; }
+table.bank .v { width: 132pt; }
+h1 { font-size: 16pt; margin: 18pt 0 0; padding-bottom: 6pt; border-bottom: 1.6pt solid #16191c; }
+.parties { margin: 10pt 0; display: grid; grid-template-columns: 82pt 1fr; row-gap: 5pt; }
+.parties .k { color: #5c6268; }
+.parties .v b { font-size: 10pt; }
+table.items { width: 100%; border-collapse: collapse; margin-top: 6pt; }
+table.items th { font-size: 8pt; font-weight: bold; text-align: left; border: .7pt solid #16191c; padding: 4pt 5pt; background: #eef0f2; }
+table.items td { border: .7pt solid #16191c; padding: 5pt 5pt; vertical-align: top; }
+table.items .r { text-align: right; white-space: nowrap; }
+table.items .c { text-align: center; }
+table.tot { margin: 6pt 0 0 auto; border-collapse: collapse; }
+table.tot td { padding: 1.5pt 0 1.5pt 18pt; text-align: right; }
+table.tot tr:last-child td { font-weight: bold; font-size: 10.5pt; }
+.words { margin-top: 10pt; }
+.words b { display: block; font-size: 10pt; margin-top: 2pt; }
+.terms { margin-top: 10pt; padding: 7pt 9pt; border: .7pt solid #c9ccd0; font-size: 9pt; }
+.terms p { margin: 0 0 3pt; }
+.terms p:last-child { margin: 0; }
+.req { display: flex; gap: 18pt; margin-top: 26pt; padding-top: 10pt; border-top: 1.6pt solid #16191c; break-inside: avoid; }
+.req > div { flex: 1; }
+.req .role { font-weight: bold; font-size: 8.5pt; letter-spacing: .1em; color: #5c6268; margin-bottom: 3pt; }
+.req .name { font-weight: bold; margin-bottom: 2pt; }
+.sign { margin-top: 22pt; position: relative; height: 46pt; }
+.sign .line { position: absolute; bottom: 12pt; left: 0; width: 90pt; border-bottom: .6pt solid #16191c; }
+.sign .who { position: absolute; bottom: 14pt; left: 96pt; }
+.sign .note { position: absolute; bottom: 0; left: 0; font-size: 8pt; color: #5c6268; }
+.sign img { position: absolute; left: 4pt; bottom: 4pt; height: 46pt; }

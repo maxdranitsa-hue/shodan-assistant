@@ -1,0 +1,72 @@
+{% import "_party.html" as party %}{% set c = client %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Счёт № {{ number }}</title>
+<style>
+{% include "_fonts.html" %}
+{% include "_doc_style.html" %}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="ex">
+    {% if logo %}<img class="logo" src="{{ logo }}" alt=""><br>{% endif %}
+    <b>{{ ex.full }}</b><br>
+    ИНН {{ ex.inn }}{% if ex.kpp %} · КПП {{ ex.kpp }}{% endif %} · {{ "ОГРН " ~ ex.ogrn if ex.type == "org" else "ОГРНИП " ~ ex.ogrnip }}
+  </div>
+  <div class="qr">{{ qr|safe }}<div class="cap">Оплата по QR-коду: отсканируйте в приложении банка, реквизиты и сумма заполнятся сами</div></div>
+</div>
+
+<table class="bank">
+  <tr>
+    <td colspan="2" rowspan="2">{{ ex.bank }}<br><span class="lbl">Банк получателя</span></td>
+    <td class="k">БИК</td><td class="v">{{ ex.bic }}</td>
+  </tr>
+  <tr><td class="k">Сч. №</td><td class="v">{{ ex.corr }}</td></tr>
+  <tr>
+    <td>ИНН {{ ex.inn }}</td><td>КПП {{ ex.kpp or "–" }}</td>
+    <td class="k" rowspan="2">Сч. №</td><td class="v" rowspan="2">{{ ex.account }}</td>
+  </tr>
+  <tr><td colspan="2">{{ ex.qr_name or ex.full }}<br><span class="lbl">Получатель</span></td></tr>
+</table>
+
+<h1>Счёт на оплату № {{ number }} от {{ date_text }}</h1>
+
+<div class="parties">
+  <div class="k">Исполнитель:</div>
+  <div class="v"><b>{{ ex.full }}</b>, ИНН {{ ex.inn }}</div>
+  <div class="k">Заказчик:</div>
+  <div class="v"><b>{{ c.full }}</b>{% if c.inn %}, ИНН {{ c.inn }}{% endif %}{% if c.kpp %}, КПП {{ c.kpp }}{% endif %}{% if c.address %}, {{ c.address }}{% endif %}</div>
+  <div class="k">Основание:</div>
+  <div class="v">Договор возмездного оказания услуг № {{ contract_number }} от {{ date_short }}</div>
+</div>
+
+<table class="items">
+  <tr><th class="c" style="width:18pt">№</th><th>Наименование</th><th class="r">Кол-во</th><th>Ед.</th><th class="r">Цена, руб.</th><th class="r">Сумма, руб.</th></tr>
+  <tr><td class="c">1</td><td>{{ item }}</td>{% if stage %}<td class="r">1</td><td>усл.</td><td class="r">{{ total_fmt }}</td>{% else %}<td class="r">{{ quantity }}</td><td>{{ unit }}</td><td class="r">{{ price_fmt }}</td>{% endif %}<td class="r">{{ total_fmt }}</td></tr>
+</table>
+
+<table class="tot">
+  <tr><td>Итого:</td><td>{{ total_fmt }}</td></tr>
+  <tr><td>{{ vat_short }}:</td><td>–</td></tr>
+  <tr><td>Всего к оплате:</td><td>{{ total_fmt }}</td></tr>
+</table>
+
+<div class="words">Всего наименований 1, на сумму {{ total_fmt }} руб.<b>{{ total_words }}</b></div>
+
+<div class="terms">
+  {% if stage %}<p><b>{% if due_short %}Оплатить до {{ due_short }}{% else %}Срок оплаты: {{ stage.when }}{% endif %}</b>. {{ stage.ord|capitalize }} этап оплаты из {{ stages|length }} по п. 2.2 Договора, всего по Договору {{ contract_total_fmt }} руб.</p>
+  {% else %}<p><b>Оплатить {{ payment_term }}</b>. Предоплата 100%.</p>{% endif %}
+  <p>{{ vat }}.</p>
+  <p>Назначение платежа: {{ purpose }}</p>
+</div>
+
+<div class="req" style="border-top:none">
+  <div>{{ party.sign_block(ex, signature, "Исполнитель") }}</div>
+  <div></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+{% import "_party.html" as party %}{% set c = client %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Акт № {{ number }}</title>
+<style>
+{% include "_fonts.html" %}
+{% include "_doc_style.html" %}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="ex">
+    {% if logo %}<img class="logo" src="{{ logo }}" alt=""><br>{% endif %}
+    <b>{{ ex.full }}</b><br>ИНН {{ ex.inn }}
+  </div>
+</div>
+
+<h1>Акт оказанных услуг № {{ number }} от {{ act_date_text }}</h1>
+
+<div class="parties">
+  <div class="k">Исполнитель:</div>
+  <div class="v"><b>{{ ex.full }}</b>, ИНН {{ ex.inn }}</div>
+  <div class="k">Заказчик:</div>
+  <div class="v"><b>{{ c.full }}</b>{% if c.inn %}, ИНН {{ c.inn }}{% endif %}{% if c.kpp %}, КПП {{ c.kpp }}{% endif %}</div>
+  <div class="k">Основание:</div>
+  <div class="v">Договор возмездного оказания услуг № {{ contract_number }} от {{ date_short }}</div>
+</div>
+
+<table class="items">
+  <tr><th class="c" style="width:18pt">№</th><th>Наименование</th><th class="r">Кол-во</th><th>Ед.</th><th class="r">Цена, руб.</th><th class="r">Сумма, руб.</th></tr>
+  <tr><td class="c">1</td><td>{{ item }}</td><td class="r">{{ quantity }}</td><td>{{ unit }}</td><td class="r">{{ price_fmt }}</td><td class="r">{{ total_fmt }}</td></tr>
+</table>
+
+<table class="tot">
+  <tr><td>Итого:</td><td>{{ total_fmt }}</td></tr>
+  <tr><td>{{ vat_short }}:</td><td>–</td></tr>
+  <tr><td>Всего оказано услуг:</td><td>{{ total_fmt }}</td></tr>
+</table>
+
+<div class="words">Всего оказано услуг на сумму {{ total_fmt }} руб.<b>{{ total_words }}</b></div>
+
+<div class="terms">
+  <p>Вышеперечисленные услуги оказаны полностью и в срок. Заказчик претензий по объёму, качеству и срокам оказания услуг не имеет.</p>
+</div>
+
+<div class="req">
+  <div><div class="role">ИСПОЛНИТЕЛЬ</div><div class="name">{{ ex.short }}</div>{{ party.sign_block(ex, signature, "Исполнитель") }}</div>
+  <div><div class="role">ЗАКАЗЧИК</div><div class="name">{{ c.short if c.type != "person" else c.full }}</div>{{ party.sign_block(c, "", "Заказчик") }}</div>
+</div>
+
+</body>
+</html>

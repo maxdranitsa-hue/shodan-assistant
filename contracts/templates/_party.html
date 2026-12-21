@@ -1,0 +1,28 @@
+{% macro preamble(p) -%}
+{% if p.type == "org" %}{{ p.full }} ({{ p.short }}), ИНН {{ p.inn }}{% if p.kpp %}, КПП {{ p.kpp }}{% endif %}, ОГРН {{ p.ogrn }}, {{ p.signer_line }}
+{%- elif p.type == "ip" %}{{ p.full }}, ИНН {{ p.inn }}, ОГРНИП {{ p.ogrnip }}
+{%- else %}{{ p.full }}{% endif %}
+{%- endmacro %}
+
+{% macro requisites(p) -%}
+<div class="name">{{ p.short if p.type != "person" else p.full }}</div>
+{% if p.address %}{{ "Юридический адрес" if p.type == "org" else "Адрес" }}: {{ p.address }}<br>{% endif %}
+{% if p.postal_address %}Почтовый адрес: {{ p.postal_address }}<br>{% endif %}
+{% if p.type == "org" %}ИНН {{ p.inn }}{% if p.kpp %}, КПП {{ p.kpp }}{% endif %}<br>ОГРН {{ p.ogrn }}<br>
+{% elif p.type == "ip" %}ИНН {{ p.inn }}<br>ОГРНИП {{ p.ogrnip }}<br>{% endif %}
+{% if p.account %}Р/с {{ p.account }}<br>{% endif %}
+{% if p.bank %}Банк: {{ p.bank }}<br>{% endif %}
+{% if p.bic %}БИК {{ p.bic }}<br>{% endif %}
+{% if p.corr %}К/с {{ p.corr }}<br>{% endif %}
+{% if p.phone %}Тел.: {{ p.phone }}<br>{% endif %}
+{% if p.email %}E-mail: {{ p.email }}<br>{% endif %}
+{% if p.telegram %}Telegram: {{ p.telegram }}<br>{% endif %}
+{%- endmacro %}
+
+{% macro sign_block(p, img, role) -%}
+<div class="sign">
+  {% if img %}<img src="{{ img }}" alt="">{% endif %}
+  <span class="line"></span><span class="who">{{ p.signer_sign or p.short }}</span>
+  <span class="note">{{ p.signer_post or role }}{% if p.type == "org" %} &nbsp;М.П.{% endif %}</span>
+</div>
+{%- endmacro %}
